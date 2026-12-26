@@ -27,9 +27,8 @@ th{color:#46dfff;font-size:12px}
 .points{color:#46e6ff;font-weight:bold}
 button{background:#19c6ec;color:#071326;border:0;border-radius:8px;padding:11px 15px;font-weight:bold;margin:4px;cursor:pointer}
 button.danger{background:#d94d70;color:white}
-#events{max-height:200px;overflow:auto}
+#events{max-height:230px;overflow:auto}
 .event{padding:10px;border-bottom:1px solid #29415e;font-size:13px}
-input{width:100%;padding:12px;border-radius:8px;border:1px solid #47739b;background:#071a31;color:white;margin:8px 0}
 @media(max-width:480px){.clubs{grid-template-columns:1fr}header h1{font-size:26px}}
 </style>
 </head>
@@ -45,14 +44,14 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #47739b;backgro
 <section class="panel">
 <h3>📡 POŁĄCZENIE TIKTOK LIVE</h3>
 <div id="status">Sprawdzam połączenie...</div>
-<p class="muted">Prezenty będą odbierane przez połączenie z transmisją LIVE.</p>
+<p class="muted">Prezenty i wybory klubów z czatu TikToka.</p>
 </section>
 
 <section class="panel">
-<h2>🏟️ WYBIERZ KLUB</h2>
-<p class="muted">Kliknij klub, któremu chcesz przyznać punkty.</p>
+<h2>🏟️ KLUBY PIŁKARSKIE</h2>
+<p class="muted">Wybór przyciskiem służy do testowania gry. Widzowie wybierają klub na TikToku komendą !klub nazwa.</p>
 <div class="clubs" id="clubs"></div>
-<p id="chosen" style="color:#42e4ff">Wybrany klub: ZAWISZA BYDGOSZCZ</p>
+<p id="chosen" style="color:#42e4ff"></p>
 </section>
 
 <section class="panel">
@@ -64,17 +63,21 @@ input{width:100%;padding:12px;border-radius:8px;border:1px solid #47739b;backgro
 </section>
 
 <section class="panel">
+<h2>📣 OSTATNIE WYBORY KLUBÓW</h2>
+<div id="choices"><div class="event">Oczekiwanie na wybory kibiców...</div></div>
+</section>
+
+<section class="panel">
 <h2>🎁 PREZENTY NA LIVE</h2>
-<p class="muted">Punkty z odebranych prezentów są przypisywane wybranemu klubowi.</p>
 <div id="events"><div class="event">Oczekiwanie na prezenty...</div></div>
 </section>
 
 <section class="panel">
 <h2>🧪 TESTOWANIE GRY</h2>
-<p class="muted">Sprawdź działanie punktacji przed transmisją.</p>
-<button onclick="addPoints(1,'Test','Testowy prezent')">+1 punkt</button>
-<button onclick="addPoints(10,'Test','Testowy prezent')">+10 punktów</button>
-<button onclick="addPoints(50,'Test','Testowy prezent')">+50 punktów</button>
+<p class="muted">Testowe punkty trafiają do klubu wybranego przyciskiem.</p>
+<button onclick="addPoints(1,selected,'Test','Testowy prezent')">+1 punkt</button>
+<button onclick="addPoints(10,selected,'Test','Testowy prezent')">+10 punktów</button>
+<button onclick="addPoints(50,selected,'Test','Testowy prezent')">+50 punktów</button>
 <br>
 <button class="danger" onclick="resetScores()">Wyzeruj tabelę</button>
 </section>
@@ -98,6 +101,7 @@ const clubData=[
 ["jagiellonia","🟡","JAGIELLONIA BIAŁYSTOK"]
 ];
 
+const clubNames=Object.fromEntries(clubData.map(c=>[c[0],c[2]]));
 let scores={};
 let selected="zawisza";
 
@@ -108,8 +112,7 @@ try{
 }catch(e){
  clubData.forEach(c=>scores[c[0]]=0);
 }
-
-if(!clubData.some(c=>c[0]===selected))selected="zawisza";
+if(!clubNames[selected])selected="zawisza";
 
 function save(){
  localStorage.setItem("krychuliga_scores",JSON.stringify(scores));
@@ -117,22 +120,34 @@ function save(){
 }
 
 function choose(id){
+ if(!clubNames[id])return;
  selected=id;
  save();
  render();
 }
 
-function addPoints(value,sender,gift){
+function addPoints(value,clubId,sender,gift){
  const amount=Math.floor(Number(value));
- if(!Number.isFinite(amount)||amount<=0)return;
- scores[selected]=(scores[selected]||0)+amount;
+ if(!clubNames[clubId]||!Number.isFinite(amount)||amount<=0)return;
+ scores[clubId]=(scores[clubId]||0)+amount;
  save();
  render();
+
  const box=document.getElementById("events");
  if(box.innerText.includes("Oczekiwanie"))box.innerHTML="";
  const item=document.createElement("div");
  item.className="event";
- item.textContent="🎁 "+sender+" – "+gift+" – +"+amount+" pkt dla "+clubData.find(c=>c[0]===selected)[2];
+ item.textContent="🎁 "+sender+" – "+gift+" – +"+amount+" pkt dla "+clubNames[clubId];
+ box.prepend(item);
+}
+
+function addChoice(sender,clubId){
+ if(!clubNames[clubId])return;
+ const box=document.getElementById("choices");
+ if(box.innerText.includes("Oczekiwanie"))box.innerHTML="";
+ const item=document.createElement("div");
+ item.className="event";
+ item.textContent="📣 "+sender+" wybrał "+clubNames[clubId];
  box.prepend(item);
 }
 
@@ -140,12 +155,11 @@ function render(){
  document.getElementById("clubs").innerHTML=clubData.map(c=>`
  <button class="club ${selected===c[0]?"active":""}" onclick="choose('${c[0]}')">
  <span class="emoji">${c[1]}</span>
- <span><strong>${c[2]}</strong><small>Wybierz klub</small></span>
+ <span><strong>${c[2]}</strong><small>Wybierz do testu</small></span>
  <span class="score">${scores[c[0]]||0}</span>
  </button>`).join("");
 
- const current=clubData.find(c=>c[0]===selected);
- document.getElementById("chosen").textContent="Wybrany klub: "+current[2];
+ document.getElementById("chosen").textContent="Klub testowy: "+clubNames[selected];
 
  const sorted=[...clubData].sort((a,b)=>(scores[b[0]]||0)-(scores[a[0]]||0));
  document.getElementById("ranking").innerHTML=sorted.map((c,i)=>`
@@ -166,9 +180,9 @@ async function checkStatus(){
   const response=await fetch("/api/live/status",{cache:"no-store"});
   if(!response.ok)throw new Error();
   const data=await response.json();
-  const connected=data.connected===true||data.isConnected===true;
-  document.getElementById("status").textContent=connected?
-   "🟢 Połączono z TikTok LIVE":"🟠 Oczekiwanie na transmisję LIVE";
+  document.getElementById("status").textContent=data.connected?
+   "🟢 "+(data.message||"Połączono z TikTok LIVE"):
+   "🟠 "+(data.message||"Oczekiwanie na transmisję LIVE");
  }catch(e){
   document.getElementById("status").textContent="🔴 Brak połączenia z serwerem";
  }
@@ -176,18 +190,48 @@ async function checkStatus(){
 
 function connectLive(){
  const stream=new EventSource("/api/live/events");
+
  stream.onopen=checkStatus;
+
  stream.onmessage=(message)=>{
   try{
    const event=JSON.parse(message.data);
-   const points=Number(event.points)||(
-    (Number(event.diamondCount)||0)*(Number(event.count)||1)
-   );
-   if(points>0){
-    addPoints(points,event.sender||event.nickname||"Widz",event.giftName||"Prezent");
+
+   if(event.type==="status"){
+    document.getElementById("status").textContent=event.connected?
+     "🟢 "+(event.message||"Połączono z TikTok LIVE"):
+     "🟠 "+(event.message||"Oczekiwanie na LIVE");
+    return;
    }
-  }catch(e){console.log("Błąd wydarzenia",e);}
+
+   if(event.type==="club"){
+    addChoice(event.sender||"Widz",event.clubId);
+    return;
+   }
+
+   if(event.type==="gift"){
+    addPoints(
+     event.points,
+     event.clubId,
+     event.sender||"Widz",
+     event.giftName||"Prezent"
+    );
+    return;
+   }
+
+   if(event.type==="gift-unassigned"){
+    const box=document.getElementById("events");
+    if(box.innerText.includes("Oczekiwanie"))box.innerHTML="";
+    const item=document.createElement("div");
+    item.className="event";
+    item.textContent="ℹ️ "+event.message;
+    box.prepend(item);
+   }
+  }catch(e){
+   console.log("Błąd wydarzenia:",e);
+  }
  };
+
  stream.onerror=checkStatus;
 }
 
