@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const port = process.env.PORT || 10000;
-const publicDir = path.join(__dirname, 'public');
+const publicDir = __dirname;
 
 const server = http.createServer((req, res) => {
   if (req.url === '/health') {
