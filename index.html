@@ -3,192 +3,209 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KRYCHUGS LIVE GAME ARENA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRYCHU LIGA LIVE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#211b4c,#080b14);color:#fff;font-family:Arial,sans-serif}
-main{max-width:850px;margin:auto;padding:18px}
-header{display:flex;align-items:center;gap:12px}
-.logo{background:linear-gradient(135deg,#9957ff,#42d9c7);padding:15px;border-radius:14px;font-weight:bold}
-h1{color:#d8baff}
-.card{background:#151b2c;border:1px solid #303a55;border-radius:16px;padding:16px;margin:12px 0}
-.muted{color:#aab4ce;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{font-size:28px;color:#4de2d0;font-weight:bold;margin-top:8px}
-button{border:0;border-radius:10px;padding:12px;margin:5px 3px;background:#9957ff;color:white;font-weight:bold}
-.red{background:#a33f5a}.green{background:#147f78}
-input{width:100%;padding:12px;background:#0d1322;color:white;border:1px solid #46516d;border-radius:10px;margin:8px 0}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #303a55}
-.status{font-weight:bold;color:#4de2d0}
-@media(max-width:500px){main{padding:10px}.card{padding:12px}.stat{font-size:23px}}
+body{margin:0;background:#071326;color:white;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:900px;margin:auto}
+header{text-align:center;padding:20px 5px}
+h1{color:#32d8ff;font-size:32px;margin:8px}
+.subtitle{color:#a9bdd8}
+.panel{background:#10233e;border:1px solid #24466d;border-radius:15px;padding:17px;margin:15px 0}
+.status{color:#ffb94f;font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.club{background:#142d4d;border:2px solid #294b70;border-radius:14px;padding:15px 8px;text-align:center;cursor:pointer}
+.club.selected{border-color:#35e0ff;background:#16446a;box-shadow:0 0 14px #168bbd}
+.club .emoji{font-size:32px}
+.club h3{font-size:14px;margin:9px 0}
+.club p{font-size:12px;color:#b8cbe0;margin:5px}
+.points{font-size:25px;color:#42e6ff;font-weight:bold}
+button{border:0;border-radius:9px;padding:11px 14px;background:#16bce9;color:#001426;font-weight:bold;cursor:pointer;margin:4px}
+button:active{transform:scale(.97)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px 6px;border-bottom:1px solid #29415e;text-align:left}
+th{color:#62dfff}
+.small{font-size:12px;color:#9fb5ce}
+#events{max-height:180px;overflow:auto}
+.event{padding:9px;border-bottom:1px solid #29415e;color:#c9e7ff}
+@media(max-width:550px){.cards{grid-template-columns:1fr}.club{display:flex;align-items:center;gap:12px;text-align:left}.club .emoji{font-size:28px}.club h3{flex:1}}
 </style>
 </head>
 <body>
-<main>
-
+<div class="container">
 <header>
-<div class="logo">KG</div>
-<div><b>KRYCHUGS</b><div class="muted">TIKTOK LIVE GAMES</div></div>
+<div style="font-size:42px">⚽🏆⚽</div>
+<h1>KRYCHU LIGA LIVE</h1>
+<div class="subtitle">WIELKA PIŁKARSKA RYWALIZACJA NA TIKTOK LIVE</div>
 </header>
 
-<h1>LIVE GAME ARENA</h1>
-<p class="muted">Prezenty • Więzienie • Ranking</p>
-
-<div class="card">
-<h2>📡 TikTok LIVE</h2>
-<div id="liveStatus" class="status">Łączenie...</div>
-<div class="muted">Konto: @kopsamik</div>
+<div class="panel">
+<h3>📡 POŁĄCZENIE TIKTOK LIVE</h3>
+<div id="status" class="status">Sprawdzam połączenie...</div>
+<div class="small">Konto: @kopsamik</div>
 </div>
 
-<div class="stats">
-<div class="card"><div class="muted">PUNKTY</div><div id="total" class="stat">0</div></div>
-<div class="card"><div class="muted">WIĘŹNIOWIE</div><div id="jailCount" class="stat">0</div></div>
-<div class="card"><div class="muted">RUNDA</div><div id="round" class="stat">1</div></div>
+<div class="panel">
+<h2>🏟️ WYBIERZ SWÓJ KLUB</h2>
+<p class="small">Wybierz klub, któremu chcesz kibicować.</p>
+<div class="cards">
+<div class="club selected" data-club="zawisza" onclick="selectClub('zawisza')">
+<div class="emoji">🔵</div><h3>ZAWISZA BYDGOSZCZ</h3><p id="zawisza-p">0 punktów</p>
+</div>
+<div class="club" data-club="legia" onclick="selectClub('legia')">
+<div class="emoji">🟢</div><h3>LEGIA WARSZAWA</h3><p id="legia-p">0 punktów</p>
+</div>
+<div class="club" data-club="lech" onclick="selectClub('lech')">
+<div class="emoji">🔵</div><h3>LECH POZNAŃ</h3><p id="lech-p">0 punktów</p>
+</div>
+</div>
+<p id="selectedText" style="color:#45e4ff">Wybrany klub: ZAWISZA BYDGOSZCZ</p>
 </div>
 
-<div class="card">
-<h2>🎁 Prezenty testowe</h2>
-<input id="player" value="Krychu" placeholder="Nazwa widza">
-<button onclick="gift(1,'Róża')">🌹 Róża +1</button>
-<button onclick="gift(5,'Serce')">💜 Serce +5</button>
-<button onclick="gift(20,'Prezent')">🎁 Prezent +20</button>
+<div class="panel">
+<h2>🏆 TABELA LIGOWA</h2>
+<table>
+<thead><tr><th>POZ.</th><th>KLUB</th><th>PUNKTY</th></tr></thead>
+<tbody id="ranking"></tbody>
+</table>
 </div>
 
-<div class="card">
-<h2>🚔 Więzienie</h2>
-<input id="jailPlayer" value="Krychu">
-<button class="red" onclick="sendToJail()">🚔 Wsadzić</button>
-<button class="green" onclick="freeFromJail()">🔓 Uwolnić</button>
-<div id="prisoners"></div>
+<div class="panel">
+<h2>🎁 PREZENTY NA LIVE</h2>
+<p>Otrzymane prezenty dodają punkty aktualnie wybranemu klubowi.</p>
+<div class="small">Punkty są liczone na podstawie wartości prezentu przekazanej przez połączenie TikTok.</div>
+<div id="events"><div class="event">Oczekiwanie na prezenty...</div></div>
 </div>
 
-<div class="card">
-<h2>🏆 Ranking widzów</h2>
-<div id="ranking">Brak graczy</div>
+<div class="panel">
+<h2>🧪 TEST GRY</h2>
+<p class="small">Przyciski testowe – sprawdź tabelę przed transmisją.</p>
+<button onclick="testPoints(1)">+1 punkt</button>
+<button onclick="testPoints(10)">+10 punktów</button>
+<button onclick="testPoints(50)">+50 punktów</button>
+<button onclick="resetGame()" style="background:#ed5674">Resetuj tabelę</button>
 </div>
 
-<div class="card">
-<h2>🎉 Ostatnie prezenty</h2>
-<div id="events" class="muted">Oczekiwanie...</div>
+<footer class="small" style="text-align:center;padding:15px">
+KRYCHU LIGA LIVE • @kopsamik • ⚽
+</footer>
 </div>
 
-<div class="card">
-<h2>📢 Informacje</h2>
-<div id="roundStatus">Gra gotowa</div>
-</div>
-
-</main>
 <script>
-const KEY='krychugs_live_v2';
-let state={points:{},prisoners:[],round:1,events:[]};
+const clubs={
+ zawisza:{name:"ZAWISZA BYDGOSZCZ",points:0},
+ legia:{name:"LEGIA WARSZAWA",points:0},
+ lech:{name:"LECH POZNAŃ",points:0}
+};
+
+let selected="zawisza";
 
 try{
-const saved=JSON.parse(localStorage.getItem(KEY));
-if(saved&&saved.points)state=saved;
+ const saved=JSON.parse(localStorage.getItem("krychuliga_scores"));
+ if(saved && typeof saved==="object"){
+  Object.keys(clubs).forEach(k=>{
+   if(Number.isFinite(saved[k])) clubs[k].points=saved[k];
+  });
+ }
+ const oldSelected=localStorage.getItem("krychuliga_selected");
+ if(clubs[oldSelected]) selected=oldSelected;
 }catch(e){}
 
 function save(){
-localStorage.setItem(KEY,JSON.stringify(state));
-render();
+ localStorage.setItem("krychuliga_scores",JSON.stringify({
+  zawisza:clubs.zawisza.points,
+  legia:clubs.legia.points,
+  lech:clubs.lech.points
+ }));
+ localStorage.setItem("krychuliga_selected",selected);
 }
 
-function addPoints(name,points,label){
-state.points[name]=(state.points[name]||0)+points;
-state.events.unshift(name+' • '+label+' • +'+points+' pkt');
-state.events=state.events.slice(0,20);
+function selectClub(id){
+ if(!clubs[id])return;
+ selected=id;
+ save();
+ render();
 }
 
-function gift(points,label){
-const name=document.getElementById('player').value.trim()||'Gość';
-addPoints(name,points,label);
-save();
-}
-
-function sendToJail(){
-const name=document.getElementById('jailPlayer').value.trim()||'Gość';
-if(state.prisoners.includes(name))return;
-state.prisoners.push(name);
-save();
-}
-
-function freeFromJail(){
-const name=document.getElementById('jailPlayer').value.trim()||'Gość';
-const i=state.prisoners.indexOf(name);
-if(i<0)return;
-state.prisoners.splice(i,1);
-state.round++;
-save();
-}
-
-function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;',
-'"':'&quot;',"'":'&#39;'
-}[c]));
+function addPoints(points,sender="TikTok LIVE",gift="Prezent"){
+ points=Number(points);
+ if(!Number.isFinite(points)||points<=0)return;
+ clubs[selected].points+=Math.floor(points);
+ save();
+ render();
+ const box=document.getElementById("events");
+ const item=document.createElement("div");
+ item.className="event";
+ item.textContent="🎁 "+sender+" – "+gift+" – +"+Math.floor(points)+" pkt dla "+clubs[selected].name;
+ box.prepend(item);
+ while(box.children.length>30)box.lastChild.remove();
 }
 
 function render(){
-const entries=Object.entries(state.points).sort((a,b)=>b[1]-a[1]);
-
-document.getElementById('total').textContent=
-entries.reduce((s,x)=>s+x[1],0);
-
-document.getElementById('jailCount').textContent=state.prisoners.length;
-document.getElementById('round').textContent=state.round;
-
-document.getElementById('ranking').innerHTML=
-entries.length?entries.map(([n,p],i)=>
-'<div class="row"><b>'+
-(i===0?'🥇':i===1?'🥈':i===2?'🥉':'👤')+
-' '+esc(n)+'</b><b>'+p+' pkt</b></div>'
-).join(''):'Brak graczy';
-
-document.getElementById('prisoners').innerHTML=
-state.prisoners.map(n=>
-'<div class="row">🔒 '+esc(n)+'</div>'
-).join('')||'Brak więźniów';
-
-document.getElementById('events').innerHTML=
-state.events.map(e=>'<div class="row">'+esc(e)+'</div>').join('')||'Oczekiwanie...';
+ document.querySelectorAll(".club").forEach(el=>{
+  el.classList.toggle("selected",el.dataset.club===selected);
+ });
+ document.getElementById("selectedText").textContent="Wybrany klub: "+clubs[selected].name;
+ Object.keys(clubs).forEach(id=>{
+  document.getElementById(id+"-p").textContent=clubs[id].points+" punktów";
+ });
+ const sorted=Object.entries(clubs).sort((a,b)=>b[1].points-a[1].points);
+ document.getElementById("ranking").innerHTML=sorted.map(([id,c],i)=>
+ `<tr><td>${i+1}</td><td>${c.name}</td><td class="points">${c.points}</td></tr>`
+ ).join("");
 }
 
-function startLive(){
-fetch('/api/live/status')
-.then(r=>r.json())
-.then(updateStatus)
-.catch(()=>updateStatus({connected:false,message:'Brak połączenia z serwerem'}));
-
-const feed=new EventSource('/api/live/events');
-
-feed.addEventListener('status',e=>{
-updateStatus(JSON.parse(e.data));
-});
-
-feed.addEventListener('gift',e=>{
-const g=JSON.parse(e.data);
-const name=String(g.sender||'Widz').slice(0,24);
-const points=Number(g.points||1);
-
-addPoints(name,points,g.giftName||'Prezent');
-save();
-
-document.getElementById('roundStatus').textContent=
-'🎁 '+name+' wysłał '+g.giftName+' +'+points+' pkt';
-});
-
-feed.onerror=()=>{
-updateStatus({connected:false,message:'Ponawianie połączenia...'});
-};
+function testPoints(points){
+ addPoints(points,"TEST","Testowy prezent");
 }
 
-function updateStatus(data){
-document.getElementById('liveStatus').textContent=
-(data.connected?'🟢 ':'🟠 ')+data.message;
+function resetGame(){
+ if(!confirm("Czy na pewno wyzerować tabelę?"))return;
+ Object.values(clubs).forEach(c=>c.points=0);
+ save();
+ render();
+ document.getElementById("events").innerHTML='<div class="event">Tabela została wyzerowana.</div>';
+}
+
+async function checkStatus(){
+ try{
+  const r=await fetch("/api/live/status",{cache:"no-store"});
+  if(!r.ok)throw new Error("offline");
+  const data=await r.json();
+  const connected=data.connected===true || data.isConnected===true;
+  document.getElementById("status").textContent=connected?"🟢 Połączono z TikTok LIVE":"🟠 Brak połączenia z TikTok LIVE";
+ }catch(e){
+  document.getElementById("status").textContent="🔴 Serwer TikTok niedostępny";
+ }
+}
+
+function connectEvents(){
+ try{
+  const stream=new EventSource("/api/live/events");
+  stream.onopen=()=>checkStatus();
+  stream.onmessage=(message)=>{
+   try{
+    const event=JSON.parse(message.data);
+    if(event.type==="connected"||event.type==="status"){
+     checkStatus();return;
+    }
+    const points=Number(event.points)||((Number(event.diamondCount)||0)*(Number(event.count)||1));
+    if(points>0){
+     addPoints(points,event.sender||event.nickname||"Użytkownik",event.giftName||"Prezent");
+    }
+   }catch(e){console.log("Błąd odczytu wydarzenia",e);}
+  };
+  stream.onerror=()=>checkStatus();
+ }catch(e){
+  document.getElementById("status").textContent="🔴 Nie można uruchomić połączenia";
+ }
 }
 
 render();
-startLive();
+checkStatus();
+connectEvents();
+setInterval(checkStatus,15000);
 </script>
 </body>
 </html>
