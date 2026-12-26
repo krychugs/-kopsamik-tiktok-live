@@ -2,40 +2,57 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KrychuGS • TikTok LIVE Games</title>
+<title>KrychuGS • LIVE Game Arena</title>
 <style>
-:root{color-scheme:dark;--bg:#090b13;--panel:#141a2b;--line:#29334d;--accent:#9b5cff;--cyan:#4de3d1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202044,var(--bg) 48%);font:16px system-ui;color:#f5f5ff}
-main{max-width:920px;margin:auto;padding:24px 16px 60px}.brand{display:flex;align-items:center;gap:12px}.logo{background:linear-gradient(135deg,#8a45ff,#21c7c1);border-radius:15px;padding:12px;font-weight:900}
-h1{font-size:clamp(27px,6vw,42px);margin:16px 0 4px}.sub{color:#aeb8d1;margin:0 0 22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#141a2beF;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0005}
-.stat{font-size:34px;font-weight:800;color:var(--cyan)}button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:white;font-weight:750;font-size:15px;margin:6px 5px 0 0}
-button.alt{background:#26334d}button.warn{background:#a43b56}.muted{color:#aeb8d1;font-size:13px}.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.pill{color:#b9a0ff;background:#30204d;border-radius:20px;padding:4px 9px;font-size:12px}
-</style></head>
+:root{color-scheme:dark;--bg:#080b14;--panel:#151b2c;--line:#303a55;--purple:#9957ff;--cyan:#4de2d0;--pink:#b84968}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24204b 0,#080b14 55%);font:15px system-ui;color:#f6f4ff;min-height:100vh}
+main{max-width:900px;margin:auto;padding:20px 14px 50px}.top{display:flex;align-items:center;gap:10px}.logo{background:linear-gradient(135deg,#9957ff,#42d9c7);padding:12px;border-radius:14px;font-weight:900}.muted{color:#aab4ce;font-size:13px}.demo{margin-left:auto;background:#38234e;color:#d8baff;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:800}
+h1{font-size:clamp(28px,6vw,42px);margin:22px 0 2px}.sub{color:#aab4ce;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.card{background:#151b2cf2;border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.kicker{font-size:11px;color:#b9c3dd;text-transform:uppercase;letter-spacing:.06em}.stat{font-size:30px;font-weight:850;color:var(--cyan);margin:3px 0}.card h2{font-size:18px;margin:0 0 8px}
+button{border:0;border-radius:11px;background:var(--purple);color:white;font-weight:750;padding:11px 13px;margin:5px 4px 0 0;font-size:14px}button.secondary{background:#293650}button.danger{background:#a33f5a}button.good{background:#147f78}input,select{width:100%;background:#0d1322;border:1px solid #46516d;border-radius:10px;color:white;padding:12px;margin:6px 0;font-size:15px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.row:last-child{border:0}.tag{font-size:11px;color:#c9b0ff;background:#30204c;padding:4px 8px;border-radius:20px}
+.prisoner{display:flex;align-items:center;justify-content:space-between;padding:9px;border:1px solid #5c3448;background:#281725;border-radius:10px;margin-top:7px}
+.notice{margin-top:13px;padding:11px 13px;background:#211b36;border:1px solid #594080;border-radius:12px;color:#d6c8f4;font-size:12px}
+@media(max-width:540px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.card{padding:11px}.cards2{grid-template-columns:1fr}.stat{font-size:25px}.card h2{font-size:16px}button{font-size:13px;padding:10px}}
+</style>
+</head>
 <body><main>
-<div class="brand"><div class="logo">KG</div><div><b>KRYCHUGS</b><div class="muted">TIKTOK LIVE GAMES</div></div><span class="pill">DEMO</span></div>
-<h1>LIVE GAME ARENA</h1><p class="sub">Punkty, ranking i więzienie — panel demonstracyjny.</p>
+<header class="top"><div class="logo">KG</div><div><b>KRYCHUGS</b><div class="muted">TIKTOK LIVE GAMES</div></div><span class="demo">TRYB DEMO</span></header>
+<h1>LIVE GAME ARENA</h1><p class="sub">Prezenty, więzienie i ranking widzów.</p>
 <section class="grid">
-<div class="card"><div class="muted">PUNKTY ŁĄCZNIE</div><div class="stat" id="total">0</div><p class="muted">Punkty z symulowanych prezentów</p></div>
-<div class="card"><div class="muted">WIĘŹNIOWIE</div><div class="stat" id="jailCount">0</div><p class="muted">Gracze aktualnie w więzieniu</p></div>
-<div class="card"><div class="muted">RUNDA</div><div class="stat" id="round">1</div><p class="muted" id="status">Gra gotowa</p></div>
+<div class="card"><div class="kicker">Punkty łącznie</div><div class="stat" id="total">0</div><div class="muted">Suma punktów graczy</div></div>
+<div class="card"><div class="kicker">W więzieniu</div><div class="stat" id="jailCount">0</div><div class="muted">Aktualni więźniowie</div></div>
+<div class="card"><div class="kicker">Runda</div><div class="stat" id="round">1</div><div class="muted" id="roundStatus">Gra gotowa</div></div>
 </section>
-<section class="grid" style="margin-top:14px">
-<div class="card"><h2>🎁 Symulator prezentów</h2><p class="muted">Kliknij, aby przetestować naliczanie punktów.</p>
-<button onclick="gift('Krychu',1)">Róża +1</button><button onclick="gift('Krychu',5)">Serce +5</button><button onclick="gift('Krychu',20)">Duży prezent +20</button>
+<section class="cards2">
+<div class="card"><h2>🎁 Dodaj punkty</h2><div class="muted">Wybierz widza i testowy prezent.</div>
+<input id="player" maxlength="24" placeholder="Nazwa widza" value="Krychu">
+<button onclick="gift(1,'Róża')">🌹 Róża +1</button><button onclick="gift(5,'Serce')">💜 Serce +5</button><button onclick="gift(20,'Duży prezent')">🎁 Duży +20</button>
 </div>
-<div class="card"><h2>🚔 Więzienie</h2><p class="muted">Dodaj gracza do więzienia lub wypuść go testowo.</p>
-<button class="warn" onclick="jail()">Wsadź Krycha</button><button class="alt" onclick="release()">Wypuść Krycha</button>
+<div class="card"><h2>🚔 Więzienie</h2><div class="muted">Wybierz widza, którego dotyczy akcja.</div>
+<button class="danger" onclick="sendToJail()">🚔 Wsadzić (+10 pkt)</button><button class="good" onclick="freeFromJail()">🔓 Uwolnić (+10 pkt)</button>
+<div class="muted" style="margin-top:8px">W trybie demonstracyjnym akcje wykonujesz przyciskami.</div>
 </div>
 </section>
-<section class="card" style="margin-top:14px"><h2>🏆 Ranking graczy</h2><div id="ranking"><div class="row"><b>Krychu</b><span>0 pkt</span></div></div><p class="muted">Wyniki tej wersji są przechowywane tylko w pamięci przeglądarki i resetują się po odświeżeniu.</p></section>
-<p class="muted" style="margin-top:18px">KrychuGS • TikTok LIVE Games. Połączenie z prawdziwym LIVE wymaga osobnej integracji zdarzeń.</p>
+<section class="cards2">
+<div class="card"><h2>🏆 Ranking widzów</h2><div id="ranking"></div></div>
+<div class="card"><h2>🔒 Więzienie</h2><div id="prisoners"><div class="muted">Brak więźniów.</div></div></div>
+</section>
+<div class="notice"><b>Ważne:</b> To wersja demonstracyjna. Przyciski symulują prezenty i akcje. Prawdziwe prezenty TikTok LIVE nie są jeszcze odbierane automatycznie — do tego potrzebne jest osobne, autoryzowane połączenie z wydarzeniami LIVE.</div>
+<p class="muted" style="text-align:center;margin-top:18px">KrychuGS • LIVE Game Arena</p>
 </main>
 <script>
-let points=0, prisoners=0, round=1;
-function render(){document.getElementById('total').textContent=points;document.getElementById('jailCount').textContent=prisoners;document.getElementById('round').textContent=round;document.getElementById('ranking').innerHTML='<div class="row"><b>🥇 Krychu</b><span>'+points+' pkt</span></div>';document.getElementById('status').textContent=prisoners?'Krychu siedzi w więzieniu':'Gra gotowa'}
-function gift(name,value){points+=value;render()}
-function jail(){if(!prisoners)prisoners=1;render()}
-function release(){if(prisoners){prisoners=0;round++;render()}}
+const KEY='krychugs_live_v2';
+let state={points:{},prisoners:[],round:1,events:[]};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.points)state=saved}catch(e){}
+function name(){return (document.getElementById('player').value||'Gość').trim().slice(0,24)||'Gość'}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function addPoints(n,p){state.points[p]=(state.points[p]||0)+n;state.events.unshift(`${p}: +${n} pkt`);state.events=state.events.slice(0,20)}
+function gift(n,label){const p=name();addPoints(n,p);save();toast(`${label}: ${p} +${n} pkt`)}
+function sendToJail(){const p=name();if(state.prisoners.includes(p)){toast(p+' już jest w więzieniu');return}state.prisoners.push(p);addPoints(10,p);save();toast('🚔 '+p+' trafia do więzienia')}
+function freeFromJail(){const p=name();const i=state.prisoners.indexOf(p);if(i<0){toast(p+' nie jest w więzieniu');return}state.prisoners.splice(i,1);addPoints(10,p);state.round++;save();toast('🔓 '+p+' został uwolniony')}
+function toast(t){document.getElementById('roundStatus').textContent=t}
+function render(){const entries=Object.entries(state.points).sort((a,b)=>b[1]-a[1]);document.getElementById('total').textContent=entries.reduce((s,x)=>s+x[1],0);document.getElementById('jailCount').textContent=state.prisoners.length;document.getElementById('round').textContent=state.round;document.getElementById('ranking').innerHTML=entries.length?entries.map(([n,p],i)=>`<div class="row"><b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'👤'} ${esc(n)}</b><b>${p} pkt</b></div>`).join(''):'<div class="muted">Ranking jest pusty. Dodaj pierwszy prezent.</div>';document.getElementById('prisoners').innerHTML=state.prisoners.length?state.prisoners.map(n=>`<div class="prisoner"><b>🔒 ${esc(n)}</b><span class="tag">WIĘZIEŃ</span></div>`).join(''):'<div class="muted">Brak więźniów.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();
 </script></body></html>
